@@ -4,6 +4,8 @@ An interactive explainer of time in all its forms. Each section explains one ide
 
 **Live demo:** https://rehabaam.github.io/what-is-time/
 
+![The ring clock: progress through the current minute, hour, day, month and year, with controls to speed time up or run it backwards](docs/screenshots/hero.png)
+
 ## The short answer
 
 Time is what clocks measure, and a clock is anything that repeats, counted. The SI second is exactly 9,192,631,770 oscillations of a cesium-133 atom. Physics adds three surprises:
@@ -32,6 +34,19 @@ Time is what clocks measure, and a clock is anything that repeats, counted. The 
 
 Every section has four kinds of explanation: the **formula** with each symbol named, an **everyday example**, a **"try this"** experiment for the simulation, and a **common misconception**.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Light clocks](docs/screenshots/speed.png) | ![Black hole clocks](docs/screenshots/gravity.png) |
+| **Speed:** a light clock moving at 0.8 c ticks 1.67× slower than one at rest. | **Gravity:** a clock near a black hole runs slow next to a far-away clock. |
+| ![Spacetime diagram](docs/screenshots/spacetime.png) | ![Entropy box](docs/screenshots/arrow.png) |
+| **Spacetime:** change the observer's speed and the order of distant events changes. | **Arrow:** gas spreads out from a corner; press *Reverse time* and it gathers back. |
+| ![Double pendulums](docs/screenshots/chaos.png) | ![Radioactive decay](docs/screenshots/decay.png) |
+| **Chaos:** two pendulums a billionth of a radian apart end up completely different. | **Decay:** random atoms follow the half-life law; a calculator dates carbon samples. |
+| ![Names of now](docs/screenshots/names.png) | ![Cosmic calendar](docs/screenshots/cosmic.png) |
+| **Names of now:** one instant in 22 systems, plus the first and last places on Earth to start each date. | **Cosmic calendar:** the universe's history squeezed into one year. |
+
 ## Examples to try
 
 - **Speed up history.** Press *1 day/s* on the ring clock, then watch the Julian Day, moon phase and world calendars change together.
@@ -50,6 +65,8 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+To show a single section on its own, add `?only=<section-id>`, for example http://localhost:8000/?only=chaos. Section ids are the ones in the page's section links: `clocks`, `names`, `speed`, `gravity`, `spacetime`, `arrow`, `chaos`, `decay`, `logical`, `mind`, `scales`, `cosmic`, `ideas`.
 
 ## How the code is organised
 
@@ -70,6 +87,7 @@ js/lamport.js     Lamport logical clocks
 js/mind.js        time-estimation game and age model
 js/scales.js      logarithmic ladder of durations
 js/calendar.js    cosmic calendar
+docs/screenshots/ images used in this README
 ```
 
 Each simulation registers itself with `TimeLab.register({ canvas, tick(dt) })`. A single `requestAnimationFrame` loop in `core.js` calls `tick` only while that simulation is on screen. Each file starts with a comment explaining the physics and the formula it implements. If your system asks for reduced motion, simulations start paused.

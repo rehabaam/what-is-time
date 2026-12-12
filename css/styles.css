@@ -102,3 +102,4 @@ footer{font-size:14px}
 #edges small{display:block;color:var(--mute);font-size:14px}
 #edges strong{display:block;font-weight:600}
 #edges .big{font-size:clamp(26px,3vw,34px);display:block;margin-top:4px}
+[hidden]{display:none!important}

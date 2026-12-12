@@ -62,6 +62,11 @@ window.TimeLab = (() => {
   }
 
   function start() {
+    // ?only=<section-id> shows that one section by itself (used to take the
+    // README screenshots, and handy for linking to a single demo).
+    const only = new URLSearchParams(location.search).get('only');
+    if (only && document.getElementById(only))
+      document.querySelectorAll('header, nav, main > section, footer').forEach(e => { if (e.id !== only) e.hidden = true; });
     for (const s of sims) {
       if (s.canvas) io.observe($('#' + s.canvas));
       try { s.init && s.init(); s.tick(0); } catch (e) { console.error(s.canvas || 'sim', e); }
