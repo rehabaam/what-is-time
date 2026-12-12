@@ -103,3 +103,7 @@ footer{font-size:14px}
 #edges strong{display:block;font-weight:600}
 #edges .big{font-size:clamp(26px,3vw,34px);display:block;margin-top:4px}
 [hidden]{display:none!important}
+/* Center the section links. Auto margins (rather than justify-content:center)
+   keep the first link reachable when the bar scrolls on narrow screens. */
+nav.scroll a:first-child{margin-left:auto}
+nav.scroll a:last-child{margin-right:auto}
