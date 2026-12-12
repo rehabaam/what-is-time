@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is time</title>
+<meta name="claude:search" content="An interactive explainer about the nature of time, with live simulations for each of its forms: a pendulum clock, one instant in dozens of calendars and time zones including the first and last places on Earth to start each date, relativistic light clocks, time dilation near a black hole, a spacetime diagram, an entropy box you can run backwards, chaotic double pendulums, radioactive decay and carbon dating, Lamport logical clocks, a time-estimation game, a ladder of timescales and the cosmic calendar. Cobalt and white, with a ring clock you can speed up or reverse.">
+<meta name="description" content="Interactive simulations of every form of time: clocks, calendars, relativity, entropy, chaos, decay, logical clocks, perception and cosmic scales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="sw" aria-hidden="true"><span data-c="ink" style="color:var(--ink)"></span><span data-c="mute" style="color:var(--mute)"></span><span data-c="line" style="color:var(--line)"></span><span data-c="acc" style="color:var(--acc)"></span><span data-c="acc2" style="color:var(--acc2)"></span><span data-c="bg" style="color:var(--bg)"></span></div>
+
+<header class="band field hero">
+ <div class="wrap two">
+  <div>
+   <h1>What is time?</h1>
+   <p>Time is what clocks measure, and every clock is just something that repeats, counted. Physics adds three surprises: how fast a clock ticks depends on its speed and on gravity, time is one axis of a four-dimensional spacetime, and its one-way direction comes from entropy, not from the laws of motion.</p>
+   <p>Each section below explains one form of time and runs it as a live simulation. The ring clock is the simulated "now" that also drives the names-of-now section; speed it up, stop it or run it backwards.</p>
+   <div class="ctl" id="speeds" role="group" aria-label="Simulated time speed">
+    <button data-s="-86400">Back 1 day/s</button>
+    <button data-s="0">Pause</button>
+    <button data-s="1" aria-pressed="true">Real time</button>
+    <button data-s="60">1 min/s</button>
+    <button data-s="3600">1 hour/s</button>
+    <button data-s="86400">1 day/s</button>
+    <button data-s="2592000">1 month/s</button>
+    <button data-s="now">Back to now</button>
+   </div>
+  </div>
+  <div>
+   <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="Concentric rings showing progress through the current minute, hour, day, month and year"></svg>
+   <div class="simdate" id="simdate"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#clocks">Clocks</a><a href="#names">Names of now</a><a href="#speed">Speed</a><a href="#gravity">Gravity</a><a href="#spacetime">Spacetime</a><a href="#arrow">Arrow</a><a href="#chaos">Chaos</a><a href="#decay">Decay</a><a href="#logical">Logical time</a><a href="#mind">Mind</a><a href="#scales">Scales</a><a href="#cosmic">Cosmic calendar</a><a href="#ideas">Theories</a>
+</nav>
+
+<main>
+<section class="band" id="clocks"><div class="wrap two">
+ <div>
+  <h2>A clock is anything that repeats</h2>
+  <p>We never measure time directly. We pick a process that repeats at a steady rate and count its cycles. A pendulum's period depends only on its length and on gravity, as long as the swing is small. Swing it wide and the period grows, which is why pendulum clocks keep their swings short.</p>
+  <p>Better clocks count faster, steadier cycles. Since 1967 the SI second has been defined as exactly 9,192,631,770 oscillations of the radiation from a cesium-133 atom.</p>
+  <label for="pl">Length <b id="plv"></b></label><input type="range" id="pl" min="0.1" max="4" step="0.05" value="1">
+  <label for="pa">Release angle <b id="pav"></b></label><input type="range" id="pa" min="5" max="170" step="1" value="20">
+  <label for="pg">Gravity</label>
+  <select id="pg"><option value="9.81">Earth, 9.81 m/s²</option><option value="1.62">Moon, 1.62 m/s²</option><option value="3.72">Mars, 3.72 m/s²</option><option value="24.79">Jupiter, 24.79 m/s²</option></select>
+  <div class="stats"><div>Formula period<span id="pf"></span></div><div>Measured period<span id="pm">…</span></div><div>Ticks counted<span id="pt">0</span></div></div>
+  <ul class="ex">
+   <li><b>Formula</b><code>T = 2π √(L / g)</code>: T is the time for one full swing, L the length in metres, g the pull of gravity in m/s².</li>
+   <li><b>In everyday terms</b>A grandfather clock's pendulum is about 99 cm long, so each swing takes one second. Your phone's quartz crystal vibrates 32,768 times a second: that is 2¹⁵, so halving it 15 times gives exactly one tick per second.</li>
+   <li class="try"><b>Try this</b>Switch gravity to the Moon: the same pendulum swings 2.5× slower. Then set the release angle to 160° and see the measured period pull away from the formula.</li>
+   <li><b>Common misconception</b>Clocks don't sense a "flow" of time. A clock only compares one process against another; we choose cesium as the reference because it is the steadiest one we can build.</li>
+  </ul>
+ </div>
+ <div>
+  <canvas id="pc" style="height:360px" aria-label="Swinging pendulum simulation"></canvas>
+  <h3>Cycles per second of real clocks</h3>
+  <div class="rows" id="freq"></div>
+  <p class="note">Bar length is logarithmic. Frequencies are standard published values; the optical clock is strontium-87.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="names"><div class="wrap">
+ <h2>One instant has many names</h2>
+ <p>The same moment is written very differently depending on what you count from and what cycle you count. Calendars count days, months and years from a chosen starting point; computers count seconds since 1 January 1970 UTC; astronomers count days since 4713 BCE. All values below follow the ring clock above, so try "1 day/s".</p>
+ <dl id="reps"></dl>
+ <h3>The first and last places on Earth</h3>
+ <p>The calendar date changes at the International Date Line, and countries choose which side to be on. Kiribati moved its eastern islands to UTC+14 in 1995, so they start each new date first. The last places to reach a date are 26 hours behind them, which means that for two hours every day three different dates are in use on Earth.</p>
+ <div id="edges"></div>
+ <p id="edgen" style="margin-top:12px"></p>
+ <h3>The same instant around Earth</h3>
+ <div id="tz"></div>
+ <ul class="ex">
+  <li><b>In everyday terms</b>Your phone stores the time as a single count of seconds and only converts it to your time zone and calendar when it shows it. Older systems keep that count in a signed 32-bit number, which runs out at 03:14:07 UTC on 19 January 2038: the "Year 2038 problem".</li>
+  <li class="try"><b>Try this</b>Press "1 day/s" and watch the Julian Day go up by one each second while the moon phase cycles through a month in about 30 seconds.</li>
+  <li><b>Common misconception</b>UTC is not the same as Greenwich Mean Time. GMT is based on Earth's rotation; UTC is atomic time with leap seconds added to keep it near Earth's rotation. The world has agreed to stop adding leap seconds by 2035.</li>
+ </ul>
+ <p class="note" style="margin-top:12px">Time zones are a social agreement, not physics: some sit at odd offsets (Nepal +5:45, Chatham Islands +12:45). Espoo shares Helsinki's time zone. Calendar names use your browser's built-in calendars.</p>
+</div></section>
+
+<section class="band" id="speed"><div class="wrap two">
+ <div>
+  <h2>Moving clocks run slow</h2>
+  <p>Light moves at the same speed for every observer. Build a clock from a photon bouncing between two mirrors. Seen from outside, the photon in a moving clock travels a longer diagonal path at that same speed, so each tick takes longer.</p>
+  <p>This is not a quirk of the clock design: every process on the moving ship, including the crew's aging, runs at the same slower rate.</p>
+  <label for="lb">Speed of the lower clock <b id="lbv"></b></label><input type="range" id="lb" min="0" max="0.995" step="0.005" value="0.8">
+  <div class="stats"><div>γ, time dilation<span id="lg"></span></div><div>Ticks at rest<span id="lt1">0</span></div><div>Ticks moving<span id="lt2">0</span></div></div>
+  <p id="twin"></p>
+  <ul class="ex">
+   <li><b>Formula</b><code>γ = 1 / √(1 − v²/c²)</code>: v is the clock's speed and c the speed of light. One tick of the moving clock lasts γ ticks of the clock at rest.</li>
+   <li><b>In everyday terms</b>Muons made by cosmic rays 15 km up live only 2.2 millionths of a second, enough to travel about 660 m. They reach the ground anyway because at 0.995 c their clocks run 10× slower. An astronaut on the space station for a year ages about 0.01 s less than people on the ground.</li>
+   <li class="try"><b>Try this</b>Drag the speed to 0.995 c: the moving clock ticks once for every ten ticks of the clock at rest.</li>
+   <li><b>Common misconception</b>Nobody feels their own time slow down. Each observer sees their own clock tick normally and the other's run slow. The twin paradox is settled because the travelling twin turns around, switching frames, and the twin who stays home does not.</li>
+  </ul>
+ </div>
+ <div><canvas id="lc" style="height:340px" aria-label="Two light clocks, one at rest and one moving"></canvas></div>
+</div></section>
+
+<section class="band alt" id="gravity"><div class="wrap two">
+ <div>
+  <h2>Gravity slows clocks too</h2>
+  <p>General relativity says clocks deeper in a gravitational well tick slower than clocks far away. On Earth the effect is tiny but real: GPS satellites tick about 45 μs a day faster from weaker gravity and 7 μs a day slower from their speed, a net +38 μs a day. Left uncorrected, GPS positions would drift by about 11 km per day.</p>
+  <label for="bh">Distance from a black hole <b id="bhv"></b></label><input type="range" id="bh" min="1.005" max="12" step="0.005" value="1.6">
+  <div class="stats"><div>Near clock rate<span id="bhr"></span></div><div>Far clock<span id="bhf">0 s</span></div><div>Near clock<span id="bhn">0 s</span></div></div>
+  <h3>Seconds lost per day versus deep space</h3>
+  <div class="rows" id="grav"></div>
+  <p class="note">Computed from each body's mass and radius; bar length is logarithmic.</p>
+  <ul class="ex">
+   <li><b>Formula</b><code>rate = √(1 − 2GM / (r c²))</code>: G is the gravitational constant, M the mass, r the distance from its centre. The term 2GM/c² is the event horizon radius of a black hole of that mass.</li>
+   <li><b>In everyday terms</b>In 2010, optical clocks at the US National Institute of Standards and Technology detected that a clock raised by just 33 cm ticks faster. Your head ages very slightly faster than your feet.</li>
+   <li class="try"><b>Try this</b>Drag the near clock to 1.005 × the horizon: it runs at about 7% of the far clock's rate.</li>
+   <li><b>Common misconception</b>Someone falling into a large black hole feels nothing special at the horizon and their watch ticks normally. Only the distant observer sees them slow down and fade.</li>
+  </ul>
+ </div>
+ <div><canvas id="gc" style="height:360px" aria-label="A clock near a black hole and a clock far away"></canvas></div>
+</div></section>
+
+<section class="band" id="spacetime"><div class="wrap two">
+ <div>
+  <h2>Time is one axis of spacetime</h2>
+  <p>Relativity merges space and time into one four-dimensional spacetime. On this diagram time runs up and space runs sideways; light travels along the 45° lines. Change the observer's speed and every event's coordinates shift, yet the light cone stays put and each event's interval s² never changes.</p>
+  <p>Two lamps that flash together for one observer flash at different times for another. "Now" is not shared across the universe; only the order of events inside the light cone is.</p>
+  <label for="mb">Observer's speed <b id="mbv"></b></label><input type="range" id="mb" min="-0.9" max="0.9" step="0.01" value="0">
+  <p class="big" id="mo" style="margin-top:12px"></p>
+  <dl id="mev" style="grid-template-columns:minmax(0,1fr)"></dl>
+  <ul class="ex">
+   <li><b>Formula</b><code>t′ = γ(t − βx), x′ = γ(x − βt), s² = t² − x²</code>: t in years, x in light years, β the observer's speed as a fraction of c. s² is the same for every observer.</li>
+   <li><b>In everyday terms</b>Einstein's train: lightning strikes both ends of a moving train. Someone on the platform sees the strikes at the same moment; a passenger in the middle of the train sees the front strike first.</li>
+   <li class="try"><b>Try this</b>Move the slider to +0.5, then to −0.5: the order of A and B flips. Event C stays after O at every speed, because C is inside O's future light cone.</li>
+   <li><b>Common misconception</b>Disagreeing about "now" never lets an effect come before its cause. Only events outside each other's light cones can swap order, and those can't influence each other.</li>
+  </ul>
+ </div>
+ <div><canvas id="mc" style="height:440px" aria-label="Spacetime diagram with light cone and events"></canvas></div>
+</div></section>
+
+<section class="band alt" id="arrow"><div class="wrap two">
+ <div>
+  <h2>The arrow of time comes from entropy</h2>
+  <p>The laws that move these particles work equally well backwards: reverse every velocity and the motion retraces itself. Yet a gas squeezed into a corner always spreads out and never gathers back by itself. That one-way trend is entropy: the number of microscopic arrangements that look the same from far away. Spread-out states vastly outnumber gathered ones.</p>
+  <p>Our sense of time's direction seems to come from the universe starting in an extremely low-entropy state.</p>
+  <div class="ctl"><button id="ep">Running</button><button id="er">Reverse time</button><button id="ez">Restart in corner</button></div>
+  <div class="stats"><div>Direction<span id="ed">forward</span></div><div>Step<span id="es">0</span></div><div>Entropy<span id="ee">0%</span></div></div>
+  <ul class="ex">
+   <li><b>Formula</b><code>S = −Σ p ln p</code>: the box is split into 50 cells and p is the share of particles in each. Even spread gives the maximum, shown as 100%.</li>
+   <li><b>In everyday terms</b>Milk stirred into coffee never un-mixes, and a dropped egg never reassembles. Nothing forbids it; there are just overwhelmingly more mixed and broken arrangements than tidy ones.</li>
+   <li class="try"><b>Try this</b>Press "Reverse time" after a few hundred steps: the gas gathers back into the corner, and the entropy curve falls. In a real gas, collisions are chaotic (see the next section), so the slightest disturbance would ruin the reversal.</li>
+   <li><b>Common misconception</b>Entropy can go down locally: a fridge cools food and living things build order. Total entropy still rises, because they push more disorder out into their surroundings.</li>
+  </ul>
+ </div>
+ <div><canvas id="ec" style="height:380px" aria-label="Gas particles spreading in a box with an entropy graph"></canvas></div>
+</div></section>
+
+<section class="band" id="chaos"><div class="wrap two">
+ <div>
+  <h2>A determined future can still be unpredictable</h2>
+  <p>These two double pendulums obey the same exact laws and start almost identically: the red one is tilted by a billionth of a radian more. At first they move as one. Then the tiny gap grows exponentially, doubling again and again, until the two motions have nothing in common.</p>
+  <p>This is chaos. The future is fully fixed by the present, yet predicting it requires knowing the present perfectly, and every extra digit of accuracy only buys a little more time.</p>
+  <label for="hk">Starting difference <b id="hkv"></b></label><input type="range" id="hk" min="2" max="14" step="1" value="9">
+  <div class="ctl"><button id="hp">Running</button><button id="hr">Restart</button></div>
+  <div class="stats"><div>Visibly different after<span id="hs">…</span></div></div>
+  <ul class="ex">
+   <li><b>Formula</b><code>gap(t) ≈ gap₀ · e^(λt)</code>: λ is the Lyapunov exponent. On the log-scale graph exponential growth is a straight line, until the gap stops growing because it is as large as the pendulums.</li>
+   <li><b>In everyday terms</b>Weather is chaotic: forecasts lose their skill after about ten days however good the computers get. Edward Lorenz found this in 1961 when rounding one input from 6 to 3 decimal places produced a completely different forecast.</li>
+   <li class="try"><b>Try this</b>Change the starting difference from 10⁻⁹ to 10⁻¹² radians. A thousand times more precision buys only a few extra seconds of agreement.</li>
+   <li><b>Common misconception</b>Chaos is not randomness. Run the same pendulum twice from exactly the same start and it does exactly the same thing.</li>
+  </ul>
+ </div>
+ <div><canvas id="hc" style="height:460px" aria-label="Two double pendulums diverging, with a graph of their separation"></canvas></div>
+</div></section>
+
+<section class="band alt" id="decay"><div class="wrap two">
+ <div>
+  <h2>Radioactive atoms are clocks made of chance</h2>
+  <p>No one can predict when a single unstable atom will decay; it has the same chance in every moment, however old it is. Yet a large group follows an exact law: half of it decays in each half-life. That combination makes decay a superb natural clock.</p>
+  <p>Living things take in carbon-14 while alive. When they die, it decays with a half-life of 5,730 years, so the fraction remaining gives the time since death.</p>
+  <label for="di">Isotope</label>
+  <select id="di"><option value="c14">Carbon-14</option><option value="i131">Iodine-131</option><option value="rn222">Radon-222</option><option value="u238">Uranium-238</option></select>
+  <div class="ctl"><button id="dp">Running</button><button id="dr">Restart</button></div>
+  <div class="stats"><div>Half-life<span id="dh"></span></div><div>Time passed<span id="dt"></span></div><div>Atoms left<span id="dn"></span></div></div>
+  <h3>Radiocarbon dating calculator</h3>
+  <label for="df">Sample has <b id="dfv"></b></label><input type="range" id="df" min="1" max="100" step="0.1" value="52.7">
+  <p class="big" id="da"></p>
+  <ul class="ex">
+   <li><b>Formula</b><code>N(t) = N₀ · 2^(−t / t½)</code>, so <code>age = −t½ · log₂(N / N₀)</code>: N₀ is the starting number of atoms and t½ the half-life.</li>
+   <li><b>In everyday terms</b>Ötzi, the iceman found in the Alps in 1991, still holds about 53% of his original carbon-14, which dates him to about 5,300 years ago. Uranium-238 has a half-life of 4.47 billion years, which is how we know Earth's age.</li>
+   <li class="try"><b>Try this</b>Restart a few times and watch the red count: each run is different, yet each one stays close to the dashed line.</li>
+   <li><b>Common misconception</b>After two half-lives a sample is not gone; a quarter remains. Decay never reaches exactly zero for a large sample, it only keeps halving.</li>
+  </ul>
+ </div>
+ <div><canvas id="dc" style="height:360px" aria-label="Grid of atoms decaying with a chart of atoms remaining"></canvas></div>
+</div></section>
+
+<section class="band" id="logical"><div class="wrap two">
+ <div>
+  <h2>Computers often order events, not time</h2>
+  <p>Servers cannot agree exactly on the time: their quartz clocks drift and messages take unknown time to arrive. Leslie Lamport's 1978 answer was a logical clock. Each machine keeps a counter, adds one for every event, stamps it on every message, and on receiving sets its counter to max(own, received) + 1.</p>
+  <p>The result is "happened before" without any clock: if one event could have caused another, its number is lower. Vector clocks extend this to detect events that happened independently, and Google's Spanner database instead bounds real clock error with GPS and atomic clocks.</p>
+  <div class="ctl"><button id="lp">Running</button><button id="ls">Step</button></div>
+  <ul class="ex">
+   <li><b>Rule</b><code>on receive: L = max(L, L_msg) + 1</code>, and before every local event or send: <code>L = L + 1</code>.</li>
+   <li><b>In everyday terms</b>Git doesn't trust commit timestamps to order history: each commit points to its parent commits, which is a "happened before" relation. Chat apps use similar counters so replies never show up above the message they answer.</li>
+   <li class="try"><b>Try this</b>Pause, then press Step until a red receive shows a number that jumps ahead of its server's previous one. That jump is the max rule catching up with a sender whose counter was ahead.</li>
+   <li><b>Common misconception</b>A lower Lamport number does not prove one event caused another; the two may be unrelated. Telling the difference needs vector clocks.</li>
+  </ul>
+ </div>
+ <div><canvas id="kc" style="height:300px" aria-label="Three processes exchanging messages with Lamport timestamps"></canvas></div>
+</div></section>
+
+<section class="band alt" id="mind"><div class="wrap two">
+ <div>
+  <h2>Your brain makes its own time</h2>
+  <p>Felt time is constructed. Brain circuits including the basal ganglia and cerebellum time intervals of seconds; the suprachiasmatic nucleus runs a roughly 24.2-hour circadian clock that daylight resets each day. Attention, novelty, fear and fever all stretch or shrink felt duration.</p>
+  <h3>Test your inner clock</h3>
+  <p>Press start, look away from any clock, and press stop when you think the time has passed.</p>
+  <label for="et">Target</label>
+  <select id="et"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="30">30 seconds</option></select>
+  <div class="ctl"><button id="eb" class="pri">Start</button></div>
+  <p class="big" id="eo"></p>
+  <div class="res" id="el"></div>
+  <ul class="ex">
+   <li><b>In everyday terms</b>A week's holiday somewhere new feels as if it flies by, but looking back it seems long, because memory measures duration by how many new things it stored. A routine week does the opposite.</li>
+   <li class="try"><b>Try this</b>Play once while counting "one-thousand-one…" silently, and once while reading something. Counting is usually far more accurate.</li>
+   <li><b>Common misconception</b>Time doesn't really slow down in an emergency. In a 2007 free-fall experiment, people could not read numbers flashing too fast for normal vision; the "slow motion" is extra-dense memory, laid down afterwards.</li>
+  </ul>
+ </div>
+ <div>
+  <h3>Why years seem to speed up</h3>
+  <p>One idea is that we judge a year against the life we have lived so far. At 5 a year is a fifth of your life; at 50 it is a fiftieth.</p>
+  <label for="ag">Your age <b id="agv"></b></label><input type="range" id="ag" min="2" max="90" step="1" value="30">
+  <div class="stats"><div>One year is<span id="ay"></span></div><div>Felt share of an 80-year life already lived<span id="al"></span></div></div>
+  <canvas id="ac" style="height:180px" aria-label="Curve of felt life lived against age"></canvas>
+  <p class="note">The second figure assumes felt time grows with the logarithm of age. That is a popular hypothesis, not settled science.</p>
+ </div>
+</div></section>
+
+<section class="band" id="scales"><div class="wrap">
+ <h2>Time spans 61 orders of magnitude</h2>
+ <p>From the Planck time, the shortest interval current physics can describe, to the age of the universe is a factor of about 10⁶¹. Each dot sits on one shared logarithmic axis, where each step is ten times longer than the last.</p>
+ <div class="lad" id="lad"></div>
+ <p class="note" style="margin-top:12px">Durations are approximate, standard reference values.</p>
+</div></section>
+
+<section class="band alt" id="cosmic"><div class="wrap">
+ <h2>If the universe's history were one year, all of recorded history fits in its last 12 seconds</h2>
+ <p>Squeeze the 13.8 billion years since the Big Bang into a single calendar year. The Big Bang is midnight on 1 January and now is midnight on 31 December. Each day is then about 38 million years and each second about 437 years. The idea was made famous by Carl Sagan in 1977.</p>
+ <div class="months" id="months" aria-hidden="true"></div>
+ <p class="note">Each red line is one event from the list below. Almost everything about life on Earth is crowded into the last few months.</p>
+ <div class="rows cal" id="calrows"></div>
+ <h3>Convert any date</h3>
+ <label for="cy">Years ago</label>
+ <input type="number" id="cy" min="0" max="13800000000" value="2026" inputmode="numeric">
+ <p class="big" id="co" style="margin-top:10px"></p>
+ <p class="note">Event ages are approximate, standard reference values.</p>
+</div></section>
+
+<section class="band field" id="ideas"><div class="wrap">
+ <h2>What time might ultimately be</h2>
+ <p>Physics tells us how time behaves. What it is remains open, and these are the main answers people have given.</p>
+ <div class="ideas">
+  <div><h3>Absolute time</h3><p>Newton: time flows uniformly everywhere, a universal container independent of anything happening in it.</p></div>
+  <div><h3>Relational time</h3><p>Leibniz: time is nothing but the order of events. Without change there would be no time at all.</p></div>
+  <div><h3>A form of experience</h3><p>Kant: time is not out in the world but a structure the mind imposes on everything it perceives.</p></div>
+  <div><h3>A-series and B-series</h3><p>McTaggart: either events are past, present and future, which keeps changing, or simply earlier and later, which never changes.</p></div>
+  <div><h3>Block universe</h3><p>Relativity suggests all moments exist equally, like frames of a film; "now" is just where you are in it.</p></div>
+  <div><h3>Presentism and the growing block</h3><p>Rival views: only the present exists, or the past and present exist while the future is still open.</p></div>
+  <div><h3>Thermodynamic arrow</h3><p>Boltzmann: time's direction is the march from improbable order to probable disorder, starting from a low-entropy Big Bang.</p></div>
+  <div><h3>Time without time</h3><p>The Wheeler–DeWitt equation of quantum gravity has no time variable. Time may emerge from correlations between parts of the universe.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap note">All simulations run in your browser. Physical constants: c = 299,792,458 m/s, G = 6.674×10⁻¹¹ m³/(kg·s²).</div></footer>
+
+<script src="js/core.js"></script>
+<script src="js/ring.js"></script>
+<script src="js/names.js"></script>
+<script src="js/pendulum.js"></script>
+<script src="js/lightclock.js"></script>
+<script src="js/gravity.js"></script>
+<script src="js/spacetime.js"></script>
+<script src="js/entropy.js"></script>
+<script src="js/chaos.js"></script>
+<script src="js/decay.js"></script>
+<script src="js/lamport.js"></script>
+<script src="js/mind.js"></script>
+<script src="js/scales.js"></script>
+<script src="js/calendar.js"></script>
+<script>TimeLab.start();</script>
+</body>
+</html>
