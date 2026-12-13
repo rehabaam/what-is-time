@@ -107,3 +107,5 @@ footer{font-size:14px}
    keep the first link reachable when the bar scrolls on narrow screens. */
 nav.scroll a:first-child{margin-left:auto}
 nav.scroll a:last-child{margin-right:auto}
+footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--mute)}
+footer a:hover{text-decoration-color:var(--acc2)}
