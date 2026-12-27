@@ -87,6 +87,7 @@ js/lamport.js     Lamport logical clocks
 js/mind.js        time-estimation game and age model
 js/scales.js      logarithmic ladder of durations
 js/calendar.js    cosmic calendar
+js/start.js       starts the loop; loaded last
 docs/screenshots/ images used in this README
 ```
 
@@ -110,7 +111,7 @@ Each simulation registers itself with `TimeLab.register({ canvas, tick(dt) })`. 
    }
    ```
 
-3. Add `<script src="js/your-sim.js"></script>` before `TimeLab.start()` and a link in the section nav.
+3. Add `<script src="js/your-sim.js"></script>` before `js/start.js` and a link in the section nav.
 
 ## Sources and accuracy
 

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at/count.v5.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://rehabaam.goatcounter.com; connect-src 'self' https://rehabaam.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is time</title>
 <meta name="claude:search" content="An interactive explainer about the nature of time, with live simulations for each of its forms: a pendulum clock, one instant in dozens of calendars and time zones including the first and last places on Earth to start each date, relativistic light clocks, time dilation near a black hole, a spacetime diagram, an entropy box you can run backwards, chaotic double pendulums, radioactive decay and carbon dating, Lamport logical clocks, a time-estimation game, a ladder of timescales and the cosmic calendar. Cobalt and white, with a ring clock you can speed up or reverse.">
@@ -10,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<script data-goatcounter="https://rehabaam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://rehabaam.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
 <body>
 <div id="sw" aria-hidden="true"><span data-c="ink" style="color:var(--ink)"></span><span data-c="mute" style="color:var(--mute)"></span><span data-c="line" style="color:var(--line)"></span><span data-c="acc" style="color:var(--acc)"></span><span data-c="acc2" style="color:var(--acc2)"></span><span data-c="bg" style="color:var(--bg)"></span></div>
@@ -294,6 +295,6 @@
 <script src="js/mind.js"></script>
 <script src="js/scales.js"></script>
 <script src="js/calendar.js"></script>
-<script>TimeLab.start();</script>
+<script src="js/start.js"></script>
 </body>
 </html>
